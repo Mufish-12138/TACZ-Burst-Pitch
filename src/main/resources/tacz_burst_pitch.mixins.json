@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "cn.blockforge.taczpitch.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["SoundPlayManagerMixin"],
+  "injectors": {"defaultRequire": 1}
+}

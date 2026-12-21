@@ -1,50 +1,24 @@
-# TACZ Burst Pitch Falloff / TaCZ 连发音效衰减
+# TaCZ Burst Pitch Falloff / TaCZ 连发音效衰减
 
-- 作者：Mufish
-- 版本：1.2.0
-- 环境：Minecraft 1.20.1 · Forge 47.4.0 · Java 17
-- 依赖：Timeless and Classics Zero（TaCZ，1.0 及以上，推荐 1.2.0）
+Mufish · 1.2.0+fabric.26.4 · 客户端模组
 
-## 这是什么
+连射时分阶段调整枪声的音高和音量。默认停火超过 400 毫秒后，下一发恢复原音。可在 `config/tacz_burst_pitch-client.toml` 中调整连射重置时间、消音枪声处理和同时播放的枪声数量。
 
-TaCZ 的枪声每发都是同一个音色随机变调。这个模组在**你听到枪声的那一侧**做处理：
-连射时第一发保持原音，之后按「前期 → 中期 → 末期」三段把音调压低、顺带把音量做一点起伏，
-停火超过设定时间后重新从原音开始。
+## 版本与安装
 
-别人的枪声也一样处理（TaCZ 里那叫第三人称 / 3P 枪声），所以联机时大家听到的听感一致——
-前提是对方也装了这个模组，因为这纯粹是客户端行为。
+- **main** — Minecraft 26.4，Java 25，Fabric Loader 0.20.1 或更高版本。
+- **[1.20.1](https://github.com/Mufish-12138/TACZ-Burst-Pitch/tree/1.20.1)** — Minecraft 1.20.1 Forge 旧版源码与构建说明。
 
-不改 TaCZ 的射击、动画、后坐力，也不发任何额外网络包。
+在 26.4 客户端安装 TaCZ Refabricated 1.2.0+ 和 Forge Config API Port 26.4.2+，将本模组的 JAR 放入实例的 `mods` 目录。
 
-## 配置文件
+## 从源码构建
 
-`config/tacz_burst_pitch-client.toml`，全部是客户端配置：
+使用 Windows、PowerShell 7 和 JDK 25。构建脚本读取本地游戏文件，请先启动一次装有上述依赖的 Fabric 实例。脚本使用 Fabric Loader 0.20.1 和 Sponge Mixin 0.17.5+mixin.0.8.7。
 
-| 配置项 | 默认 | 作用 |
-| --- | --- | --- |
-| `enabled` | true | 总开关 |
-| `overrideTaczRandomPitch` | true | 是否用本模组的随机音高替换 TaCZ 自带的约 ±6% 随机 |
-| `randomPitchRange` | 0.02 | 整段连射只抽一次的随机音高半幅 |
-| `earlyPhaseShots` | 6 | 前期发数（第 2~7 发） |
-| `earlyPitchDecreasePerShot` | 0.007 | 前期每发降多少音调倍率 |
-| `midPitchRandomRange` | 0.015 | 中期音调浮动幅度 |
-| `latePitchDecreasePerShot` | 0.01 | 末期每发降多少音调倍率 |
-| `volumeShapingEnabled` | true | 是否同时做音量起伏 |
-| `earlyVolumeDecreasePerShot` | 0.06 | 前期每发小多少 |
-| `midVolumeRandomRange` | 0.03 | 中期音量浮动幅度 |
-| `latePhaseSwitchCount` | 5 | 弹匣剩几发进入末期 |
-| `lateVolumeIncreasePerShot` | 0.047 | 末期每发响多少 |
-| `burstResetMillis` | 400 | 停火超过多久算连射中断 |
-| `affectSilencedShots` | true | 消音枪声是否同样处理 |
-| `maxSimultaneousGunSounds` | 4 | 同一人同一把枪最多同时几条枪声（与 TaCZ 默认值一致） |
+将以下示例中的路径和实例名替换为实际值。游戏根目录需包含 `libraries` 和 `versions`，实例目录 `versions/<实例名>/` 下需有同名 JSON、JAR 和 `mods` 文件夹。
 
-## 关于日志
+```powershell
+./build.ps1 -GameRoot 'D:/Games/.minecraft' -Version 'Fabric-26.4' -Jdk 'C:/Java/jdk-25'
+```
 
-本模组**不往 `logs/` 里写任何东西**。接口对不上、读不到数据的失败分支全部是静默的，
-表现为「这一发没被处理」，而不是报错或刷屏。
-
-## 兼容性
-
-- TaCZ 1.2.0 起枪声音效改成了 `SoundData` 对象（`id` + 固定音高/音量 + 随机幅度），本模组认这个新结构；
-- 旧版 TaCZ（音效字段直接是音效 id）同样能跑，不会因为这次改动失效；
-- 枪包若给 `shoot` / `shoot_3p` / `silence` / `silence_3p` 写了固定 `pitch`，本模组拿它当整段连射的基准。
+已设置 `JAVA_HOME` 时可省略 `-Jdk`。产物为 `build/libs/TaczBurstPitch-1.2.0+fabric.26.4.jar`。

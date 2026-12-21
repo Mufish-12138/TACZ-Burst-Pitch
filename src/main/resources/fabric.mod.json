@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "tacz_burst_pitch",
+  "version": "1.2.0+fabric.26.4",
+  "name": "TaCZ Burst Pitch Falloff",
+  "authors": ["Mufish"],
+  "environment": "client",
+  "entrypoints": {"client": ["cn.blockforge.taczpitch.TaczBurstPitchMod"]},
+  "mixins": ["tacz_burst_pitch.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.0",
+    "java": ">=25",
+    "tacz": ">=1.2.0",
+    "forgeconfigapiport": ">=26.4.2"
+  }
+}
